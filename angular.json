@@ -2,7 +2,8 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": "6524752d-4d8a-4e52-85ba-ae3c3b5e7a5d"
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -65,8 +66,25 @@
           "defaultConfiguration": "development"
         },
         "test": {
-          "builder": "@angular/build:unit-test"
-        }
+  "builder": "@angular-devkit/build-angular:karma",
+  "options": {
+    "polyfills": ["zone.js", "zone.js/testing"],
+    "tsConfig": "tsconfig.spec.json",
+    "main": "src/test.ts",
+    "karmaConfig": "karma.conf.js",
+    "inlineStyleLanguage": "css",
+    "assets": [
+      {
+        "glob": "**/*",
+        "input": "public"
+      }
+    ],
+    "styles": [
+      "src/styles.css"
+    ],
+    "scripts": []
+  }
+}
       }
     }
   }
