@@ -1,33 +1,28 @@
-import { Component, OnInit, signal } from '@angular/core';
-import { Calculator } from './calculator';
+// Nombre: Jennifer Nathaly Loor Mecias
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common'; // Obligatorio para *ngIf
+import { ProductosService } from './services/productos';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  imports: [CommonModule],
+  templateUrl: './app.html' 
 })
-export class App implements OnInit {
-  protected readonly title = signal('PruebasUnitarias');
+export class AppComponent implements OnInit {
+  productoIndividual: any; 
+
+  constructor(private productosService: ProductosService) {}
 
   ngOnInit(): void {
-    /*
-    const calculator = new Calculator();
-    const result = calculator.multiply(3, 3);
-    console.log(result === 9);
-    console.log(result !== 6);
-  
-
-
-  let result2 = calculator.divide(6, 2);
-  console.log(result2 === 3);
-  console.log(result2 !==6);
-
-  let result3 = calculator.divide(10, 0);
-  console.log(result3 === null);
-  }
-}
-*/
-
+    this.productosService.obtenerPorId(1).subscribe({
+      next: (data: any) => {
+        this.productoIndividual = data;
+        console.log('Datos cargados exitosamente:', data);
+      },
+      error: (e: any) => {
+        console.error('Error: Revisa que el servidor en el puerto 3080 esté encendido', e);
+      }
+    });
   }
 }
